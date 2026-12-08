@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>圣诞快乐</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F0E4;
+  --paper-2:#EFE6D6;
+  --kraft:#E3D5BC;
+  --kraft-2:#D2C0A2;
+  --ink:#3A342B;
+  --ink-soft:rgba(58,52,43,.62);
+  --wax:#A6382F;
+  --wax-2:#7C2320;
+  --night:#0C1728;
+  --night-2:#16263D;
+  --gold:#E7C07A;
+  --green:#2E5B44;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  background:#0A1018;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  color:var(--ink);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================= 第一幕：信封 ================= */
+.stage{
+  position:fixed;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(70% 60% at 50% 42%, #2A2119 0%, #14100C 62%, #0A0806 100%);
+  transition:opacity .9s ease, visibility .9s;
+  perspective:1200px;
+}
+.stage.gone{opacity:0;visibility:hidden;}
+
+.stage::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.35) .6px, transparent .8px);
+  background-size:3px 3px;opacity:.05;pointer-events:none;
+}
+
+.env{
+  position:relative;
+  width:min(86vw,390px);
+  aspect-ratio:1.62;
+  transform-style:preserve-3d;
+  animation:envIn 1.3s cubic-bezier(.2,.9,.25,1) both;
+}
+@keyframes envIn{from{opacity:0;transform:translateY(26px) scale(.94);}to{opacity:1;transform:none;}}
+
+/* 信封底 */
+.env-back{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,var(--kraft) 0%,var(--kraft-2) 100%);
+  border-radius:4px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.25) inset;
+}
+.env-back::after{
+  content:"";position:absolute;inset:0;border-radius:4px;
+  background-image:radial-gradient(rgba(120,96,60,.16) .5px, transparent .7px);
+  background-size:2.5px 2.5px;opacity:.7;
+}
+
+/* 露出的信纸一角 */
+.peek{
+  position:absolute;left:5.5%;right:5.5%;top:6%;
+  height:70%;
+  background:linear-gradient(180deg,#FBF6EA,#F3EBDC);
+  border-radius:2px;
+  transform:translateY(14%);
+  box-shadow:0 -8px 24px rgba(0,0,0,.18);
+}
+.peek::after{
+  content:"";position:absolute;inset:12% 14%;
+  border:1px solid rgba(160,140,105,.28);
+  border-top:none;border-bottom:none;
+}
+
+/* 信封正面（V 形） */
+.env-front{
+  position:absolute;inset:0;
+  background:linear-gradient(170deg,#EADCC3 0%,#DCC9A9 100%);
+  clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);
+  border-radius:4px;
+  box-shadow:0 -1px 0 rgba(255,255,255,.5) inset;
+  z-index:3;
+}
+.env-front::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 40%);
+}
+.env-front::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(120,96,60,.14) .5px, transparent .7px);
+  background-size:2.5px 2.5px;
+}
+
+/* 信封盖 */
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:52%;
+  background:linear-gradient(180deg,#EADCC3,#D9C6A5);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:50% 0%;
+  transform:rotateX(0deg);
+  transition:transform 1s cubic-bezier(.6,.02,.3,1);
+  z-index:5;
+  backface-visibility:hidden;
+}
+.env-flap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(255,255,255,.14) 50%,rgba(0,0,0,.06));
+}
+.stage.opening .env-flap{transform:rotateX(-172deg);z-index:1;}
+
+/* 火漆 */
+.wax{
+  position:absolute;left:50%;top:48%;
+  width:84px;height:84px;margin:-42px 0 0 -42px;
+  z-index:8;
+  cursor:pointer;
+  transition:transform .8s cubic-bezier(.3,1.4,.5,1), opacity .7s ease;
+}
+.wax-body{
+  position:absolute;inset:0;
+  border-radius:47% 53% 51% 49% / 52% 48% 52% 48%;
+  background:
+    radial-gradient(38% 34% at 34% 28%, #C9584C 0%, rgba(201,88,76,0) 70%),
+    radial-gradient(70% 70% at 62% 74%, #7E2320 0%, rgba(126,35,32,0) 78%),
+    linear-gradient(145deg,#B5402F 0%,#982E28 45%,#7A211E 100%);
+  box-shadow:
+    0 6px 16px rgba(60,10,8,.6),
+    0 0 0 1px rgba(255,226,200,.28) inset,
+    0 0 26px rgba(190,60,45,.45);
+}
+.wax-body::after{
+  content:"";position:absolute;inset:13px;
+  border-radius:50%;
+  border:1.4px solid rgba(255,225,205,.42);
+  box-shadow:0 1px 2px rgba(60,10,8,.5) inset;
+}
+.wax-mark{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,232,214,.82);
+  filter:drop-shadow(0 1px 1px rgba(60,10,8,.8));
+}
+.wax-hint{
+  position:absolute;left:0;right:0;top:calc(100% + 26px);
+  text-align:center;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:11.5px;letter-spacing:.34em;color:rgba(231,192,122,.72);
+  text-indent:.34em;
+  animation:breathe 2.8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes breathe{0%,100%{opacity:.35;}50%{opacity:1;}}
+.stage.opening .wax-hint{opacity:0;transition:opacity .4s;}
+
+.wax.pulse{animation:waxPulse 2.6s ease-in-out infinite;}
+@keyframes waxPulse{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(220,90,70,0));}
+  50%{filter:drop-shadow(0 0 12px rgba(220,90,70,.55));}
+}
+
+/* 火漆裂开两半 */
+.wax-half{
+  position:absolute;inset:0;
+  opacity:0;pointer-events:none;
+  transition:transform 1s cubic-bezier(.4,.05,.3,1), opacity .9s ease;
+}
+.wax-half.l{clip-path:inset(0 50% 0 0);}
+.wax-half.r{clip-path:inset(0 0 0 50%);}
+.wax-half .wax-body{box-shadow:0 6px 16px rgba(60,10,8,.6);}
+.stage.opening .wax{transform:scale(1.12);opacity:0;}
+.stage.opening .wax-half{opacity:1;}
+.stage.opening .wax-half.l{transform:translate(-58px,16px) rotate(-38deg);}
+.stage.opening .wax-half.r{transform:translate(56px,22px) rotate(34deg);}
+
+/* ================= 第二幕：信纸 ================= */
+.letter{
+  position:fixed;inset:0;z-index:40;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #FDF9EF 0%, #F7F1E4 45%, #EFE6D5 100%);
+  opacity:0;visibility:hidden;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  transform:scale(.9);
+  transition:opacity .9s ease, transform 1s cubic-bezier(.2,.9,.25,1), visibility .9s;
+}
+.letter.show{opacity:1;visibility:visible;transform:scale(1);}
+.letter::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(150,125,90,.13) .6px, transparent .8px),
+    radial-gradient(rgba(150,125,90,.09) .6px, transparent .8px);
+  background-size:3px 3px, 5px 5px;
+  background-position:0 0, 2px 2px;
+  opacity:.8;
+  z-index:1;
+}
+
+.inner{
+  position:relative;z-index:2;
+  max-width:640px;margin:0 auto;
+  padding:calc(30px + env(safe-area-inset-top)) 22px calc(200px + env(safe-area-inset-bottom));
+}
+
+.eyebrow{
+  text-align:center;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:10px;letter-spacing:.44em;color:rgba(58,52,43,.42);
+  text-indent:.44em;margin-bottom:10px;
+  opacity:0;transform:translateY(10px);
+  transition:all 1s ease .25s;
+}
+.letter.show .eyebrow{opacity:1;transform:none;}
+
+/* 圣诞场景窗 */
+.window{
+  position:relative;
+  border-radius:200px 200px 12px 12px;
+  overflow:hidden;
+  background:linear-gradient(180deg,var(--night) 0%,var(--night-2) 62%,#2A3B50 100%);
+  box-shadow:
+    0 18px 40px rgba(30,34,40,.28),
+    0 0 0 8px #FBF7ED,
+    0 0 0 9px rgba(160,140,105,.35);
+  aspect-ratio:.86;
+  opacity:0;transform:translateY(24px) scale(.97);
+  transition:all 1.2s cubic-bezier(.2,.9,.25,1) .35s;
+}
+.letter.show .window{opacity:1;transform:none;}
+
+#fw{position:absolute;inset:0;width:100%;height:100%;display:block;}
+
+/* 星星 */
+.stars{position:absolute;inset:0;pointer-events:none;}
+.stars i{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:#fff;opacity:.75;
+  animation:twinkle 3.6s ease-in-out infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.95;}}
+
+/* 月亮 */
+.moon{
+  position:absolute;right:16%;top:11%;
+  width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%,#FFF6DF,#E9D4A4);
+  box-shadow:0 0 34px rgba(255,240,205,.55), 0 0 90px rgba(255,235,190,.28);
+}
+
+/* 圣诞老人 */
+.santa{
+  position:absolute;top:16%;left:-30%;
+  width:76px;
+  animation:fly 20s linear infinite;
+  animation-delay:2.5s;
+  opacity:.95;
+}
+@keyframes fly{
+  0%{transform:translate(-30vw,0) rotate(-2deg);}
+  50%{transform:translate(55vw,-14px) rotate(2deg);}
+  100%{transform:translate(140vw,6px) rotate(-1deg);}
+}
+.santa .blink{animation:twinkle 1.8s ease-in-out infinite;}
+
+/* 雪地 + 树 */
+.ground{
+  position:absolute;left:0;right:0;bottom:0;height:26%;
+  background:linear-gradient(180deg,#E9F1F7 0%,#D6E4EF 100%);
+  border-radius:50% 50% 0 0 / 18% 18% 0 0;
+}
+.tree{
+  position:absolute;bottom:16%;left:50%;transform:translateX(-50%);
+  width:52%;
+}
+.tree svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));}
+.light{animation:lightOn 2.4s ease-in-out infinite;}
+.light:nth-child(2n){animation-delay:.4s;}
+.light:nth-child(3n){animation-delay:.9s;}
+.light:nth-child(5n){animation-delay:1.3s;}
+@keyframes lightOn{0%,100%{opacity:.35;}50%{opacity:1;}}
+
+/* 落雪 */
+.snowfall{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.snowfall i{
+  position:absolute;top:-6%;
+  border-radius:50%;background:#fff;opacity:.85;
+  animation:snowfall linear infinite;
+}
+@keyframes snowfall{
+  0%{transform:translateY(-10px) translateX(0);}
+  100%{transform:translateY(120vh) translateX(26px);}
+}
+
+/* 窗内文案 */
+.win-text{
+  position:absolute;left:0;right:0;bottom:5%;
+  text-align:center;color:#FFF8E9;
+  font-size:clamp(13px,3.6vw,15px);
+  letter-spacing:.2em;text-indent:.2em;
+  text-shadow:0 2px 14px rgba(0,0,0,.6);
+}
+.win-text small{
+  display:block;margin-top:7px;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:9.5px;letter-spacing:.36em;color:rgba(255,248,233,.55);
+  text-indent:.36em;
+}
+
+/* 正文 */
+.title{
+  margin:38px 0 6px;text-align:center;
+  font-size:clamp(23px,6.4vw,30px);
+  font-weight:600;letter-spacing:.16em;text-indent:.16em;
+  color:#2C2820;
+  opacity:0;transform:translateY(14px);
+  transition:all 1s ease .6s;
+}
+.letter.show .title{opacity:1;transform:none;}
+.title em{font-style:normal;color:var(--wax);}
+
+.sub{
+  text-align:center;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:10.5px;letter-spacing:.3em;color:rgba(58,52,43,.42);
+  text-indent:.3em;margin-bottom:30px;
+  opacity:0;transition:all 1s ease .72s;
+}
+.letter.show .sub{opacity:1;}
+
+.orn{
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  margin-bottom:30px;
+  opacity:0;transition:opacity 1s ease .8s;
+}
+.letter.show .orn{opacity:1;}
+.orn span{width:34px;height:1px;background:linear-gradient(90deg,rgba(166,56,47,0),rgba(166,56,47,.55));}
+.orn span:last-child{background:linear-gradient(90deg,rgba(166,56,47,.55),rgba(166,56,47,0));}
+.orn b{width:4px;height:4px;border-radius:50%;background:var(--wax);opacity:.75;}
+
+p.body{
+  font-size:clamp(14.5px,4.1vw,16px);
+  line-height:2.3;letter-spacing:.05em;
+  color:rgba(58,52,43,.86);
+  margin-bottom:26px;text-align:justify;
+  opacity:0;transform:translateY(12px);
+  transition:all 1s ease .88s;
+}
+.letter.show p.body{opacity:1;transform:none;}
+p.body .hl{color:var(--wax);}
+p.body.salut{
+  text-align:left;
+  font-size:clamp(15.5px,4.5vw,18px);
+  letter-spacing:.1em;
+  margin-bottom:22px;
+  color:rgba(58,52,43,.92);
+}
+
+/* 照片位 */
+.photo-wrap{
+  margin:34px auto 30px;
+  max-width:296px;
+  opacity:0;transform:translateY(16px) rotate(-1.5deg);
+  transition:all 1.1s cubic-bezier(.2,.9,.25,1) 1s;
+}
+.letter.show .photo-wrap{opacity:1;transform:rotate(-1.5deg);}
+.photo{
+  position:relative;
+  background:#FFFDF8;
+  padding:12px 12px 40px;
+  box-shadow:0 10px 26px rgba(50,40,25,.22), 0 0 0 1px rgba(160,140,105,.18);
+}
+.photo .slot{
+  position:relative;
+  aspect-ratio:3/4;
+  border:1.5px dashed rgba(150,125,90,.5);
+  background:
+    linear-gradient(180deg,#F2EBDE,#EDE3D2);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.photo .slot img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo .slot .ph{
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:11px;letter-spacing:.2em;color:rgba(120,100,70,.6);
+  text-align:center;line-height:2;
+}
+.photo .cap{
+  position:absolute;left:0;right:0;bottom:9px;
+  text-align:center;
+  font-size:12.5px;letter-spacing:.12em;color:rgba(58,52,43,.55);
+}
+.tape{
+  position:absolute;width:62px;height:20px;
+  background:rgba(232,214,178,.72);
+  border-left:1px dashed rgba(255,255,255,.7);
+  border-right:1px dashed rgba(255,255,255,.7);
+  box-shadow:0 2px 6px rgba(60,45,25,.12);
+}
+.tape.tl{left:-16px;top:-9px;transform:rotate(-24deg);}
+.tape.tr{right:-16px;top:-9px;transform:rotate(22deg);}
+
+/* 落款 */
+.sign{
+  margin-top:40px;text-align:right;
+  font-size:14px;letter-spacing:.12em;color:rgba(58,52,43,.7);
+  opacity:0;transition:opacity 1s ease 1.15s;
+}
+.letter.show .sign{opacity:1;}
+.sign small{
+  display:block;margin-top:9px;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:9.5px;letter-spacing:.3em;color:rgba(58,52,43,.36);
+}
+
+.footer{
+  margin-top:56px;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:9.5px;letter-spacing:.32em;color:rgba(58,52,43,.3);
+  text-indent:.32em;
+}
+
+/* 播放器 */
+.player{
+  position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));
+  z-index:60;
+  width:52px;height:52px;border-radius:50%;
+  border:1px solid rgba(166,56,47,.35);
+  background:rgba(255,251,242,.86);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(60,45,25,.2);
+  opacity:0;visibility:hidden;
+  transition:opacity .8s ease, visibility .8s;
+  cursor:pointer;
+}
+.letter.show .player{opacity:1;visibility:visible;transition-delay:.95s;}
+.disc{
+  width:34px;height:34px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--wax) 0 4px, #3A342B 4px 5px, transparent 5px),
+    repeating-radial-gradient(circle at 50% 50%, #E7DCC8 0 1px, #D6C8B0 1px 2px);
+  animation:turn 6s linear infinite;
+  animation-play-state:paused;
+}
+@keyframes turn{to{transform:rotate(360deg);}}
+.player.playing .disc{animation-play-state:running;}
+.player.playing{border-color:rgba(166,56,47,.7);}
+
+.toast{
+  position:fixed;left:50%;bottom:90px;transform:translate(-50%,12px);
+  z-index:70;
+  padding:9px 18px;border-radius:999px;
+  background:rgba(44,40,32,.92);color:#F6F0E4;
+  font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.06em;
+  opacity:0;pointer-events:none;transition:all .4s ease;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ================= 卡面（翻纸） ================= */
+.cardcover{
+  position:fixed;inset:0;z-index:55;
+  transform-origin:0% 50%;
+  transform-style:preserve-3d;
+  transform:rotateY(0deg);
+  transition:transform 1.45s cubic-bezier(.6,.01,.24,1), opacity .45s ease 1.15s;
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 45%),
+    linear-gradient(118deg,#FCF8EE 0%,#F6EFE0 38%,#EFE5D1 72%,#E6D9BF 100%);
+  box-shadow:14px 0 46px rgba(20,16,10,.45), -1px 0 0 rgba(255,255,255,.6) inset;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+}
+.cardcover.on{opacity:1;visibility:visible;}
+.cardcover.open{
+  transform:rotateY(-116deg);
+  opacity:0;
+}
+.cardcover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    linear-gradient(90deg, rgba(120,95,60,.30) 0%, rgba(120,95,60,.06) 14%, rgba(255,255,255,0) 30%),
+    linear-gradient(270deg, rgba(150,125,90,.18) 0%, rgba(255,255,255,0) 9%);
+  opacity:0;
+  transition:opacity .55s ease .15s;
+}
+.cardcover.open::before{opacity:1;}
+.cardcover::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(150,125,90,.12) .6px, transparent .8px),
+    radial-gradient(rgba(255,255,255,.5) .7px, transparent .9px);
+  background-size:3px 3px, 7px 7px;
+  background-position:0 0, 1px 2px;
+  mix-blend-mode:multiply;
+  opacity:.55;
+}
+/* 纸页厚度 */
+.cardcover .stack{
+  position:absolute;inset:0;pointer-events:none;
+  box-shadow:
+    2px 2px 0 rgba(222,210,186,.9) inset,
+    5px 5px 0 rgba(216,203,177,.7) inset,
+    8px 8px 0 rgba(210,196,168,.5) inset;
+}
+/* 掀开时的光扫 */
+.cardcover .sheen{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 66%);
+  transform:translateX(-120%);
+}
+.cardcover.open .sheen{transform:translateX(120%);transition:transform 1.15s ease;}
+
+.cc-frame{
+  position:absolute;inset:18px;
+  border:1px solid rgba(168,142,98,.42);
+  pointer-events:none;
+}
+.cc-frame::before{
+  content:"";position:absolute;inset:6px;
+  border:1px solid rgba(168,142,98,.22);
+}
+
+.cc-in{
+  position:relative;z-index:2;
+  text-align:center;padding:0 34px;
+  width:100%;
+}
+.cc-top{
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:10px;letter-spacing:.46em;color:rgba(150,120,72,.72);
+  text-indent:.46em;margin-bottom:26px;
+}
+.cc-art{
+  margin:0 auto 26px;
+  width:min(52vw,190px);
+  color:#B08A45;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 6px rgba(150,120,72,.28));
+}
+.cc-art svg{width:100%;height:auto;display:block;}
+.cc-title{
+  font-size:clamp(19px,5.4vw,24px);
+  letter-spacing:.3em;text-indent:.3em;
+  font-weight:400;
+  margin-bottom:12px;
+  background:linear-gradient(100deg,#A8792F 0%,#EFD79F 32%,#8E6526 58%,#E7CB92 82%,#A8792F 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.85)) drop-shadow(0 1px 1px rgba(140,105,50,.35));
+}
+.cc-sub{
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:10.5px;letter-spacing:.24em;color:rgba(120,98,66,.6);
+  text-indent:.24em;line-height:2;
+}
+.cc-hint{
+  position:absolute;left:0;right:0;bottom:46px;
+  z-index:2;
+  display:flex;align-items:center;justify-content:center;
+}
+.cc-hint .pill{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 26px;border-radius:999px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(176,138,69,.5);
+  box-shadow:0 8px 22px rgba(150,120,72,.22), 0 0 0 7px rgba(255,255,255,.28);
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:13.5px;letter-spacing:.22em;color:#6E5322;
+  text-indent:.22em;
+  animation:hintPulse 2.1s ease-in-out infinite;
+}
+.cc-hint .pill b{
+  font-weight:400;font-size:15px;line-height:1;
+  animation:arrowNudge 1.5s ease-in-out infinite;
+}
+@keyframes hintPulse{
+  0%,100%{opacity:.68;transform:scale(.985);}
+  50%{opacity:1;transform:scale(1.03);}
+}
+@keyframes arrowNudge{
+  0%,100%{transform:translateX(0);}
+  50%{transform:translateX(6px);}
+}
+
+/* ================= 歌词播放器（半透明悬浮） ================= */
+.lyricDock{
+  position:fixed;
+  left:14px;
+  top:calc(12px + env(safe-area-inset-top));
+  z-index:58;
+  display:flex;align-items:center;gap:9px;
+  max-width:calc(100vw - 28px);
+  background:none;border:none;box-shadow:none;
+  padding:0;
+  opacity:0;visibility:hidden;
+  transform:translateY(-6px);
+  transition:opacity .6s ease, transform .6s ease, visibility .6s;
+  pointer-events:none;
+}
+.lyricDock.on{opacity:1;visibility:visible;transform:none;}
+.lyricDock.paused{opacity:.5;}
+
+.ld-disc{
+  flex:0 0 auto;
+  width:38px;height:38px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #C9403A 0 5px, #2E2820 5px 6.5px, transparent 6.5px),
+    repeating-radial-gradient(circle at 50% 50%, #4A4238 0 1.4px, #332D25 1.4px 2.6px);
+  box-shadow:0 2px 6px rgba(60,45,25,.35), 0 0 0 1px rgba(255,255,255,.4);
+  animation:ldSpin 5s linear infinite;
+  animation-play-state:paused;
+}
+.lyricDock.on:not(.paused) .ld-disc{animation-play-state:running;}
+@keyframes ldSpin{to{transform:rotate(360deg);}}
+
+.ld-rows{display:flex;flex-direction:column;gap:2px;min-width:0;}
+
+.ld-cur{
+  display:block;
+  font-size:clamp(13px,3.9vw,15px);
+  letter-spacing:.06em;
+  color:#332A1C;
+  font-weight:600;
+  line-height:1.45;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:calc(100vw - 96px);
+  text-shadow:0 1px 0 rgba(255,255,255,.95), 0 0 10px rgba(255,250,240,.95);
+  transition:opacity .3s ease;
+}
+.ld-cur.swap{animation:ldSwap .4s cubic-bezier(.2,.9,.25,1);}
+
+.ld-next{
+  display:block;
+  font-size:clamp(11.5px,3.3vw,12.5px);
+  letter-spacing:.05em;
+  color:rgba(58,48,32,.5);
+  line-height:1.45;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:calc(100vw - 96px);
+  text-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+.ld-cur.swap{animation:ldSwap .45s cubic-bezier(.2,.9,.25,1);}
+@keyframes ldSwap{
+  from{opacity:0;transform:translateY(9px);}
+  to{opacity:1;transform:none;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .santa,.snowfall i,.stars i,.light,.moon{animation:none !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 信封 ================= -->
+<div class="stage" id="stage">
+  <div class="env" id="env">
+    <div class="env-back"></div>
+    <div class="peek"></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+
+    <div class="wax pulse" id="wax">
+      <div class="wax-body"></div>
+      <div class="wax-mark">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 6.4l-2 2M12 6.4l2 2M12 17.6l-2-2M12 17.6l2-2"/>
+        </svg>
+      </div>
+      <div class="wax-hint">轻触开启 · 拆开这封信</div>
+    </div>
+
+    <div class="wax-half l"><div class="wax-body"></div></div>
+    <div class="wax-half r"><div class="wax-body"></div></div>
+  </div>
+</div>
+
+<!-- ================= 信纸 ================= -->
+<div class="letter" id="letter">
+  <div class="inner">
+
+    <div class="eyebrow">MERRY CHRISTMAS</div>
+
+    <!-- ★ 圣诞场景窗 -->
+    <div class="window" id="window">
+      <canvas id="fw"></canvas>
+      <div class="stars" id="stars"></div>
+      <div class="moon"></div>
+
+      <!-- 圣诞老人 -->
+      <div class="santa">
+        <svg viewBox="0 0 120 60" fill="#2C2820" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 34c10-2 20-8 30-8 6 0 8 4 4 6-6 3-20 4-34 2z" opacity=".95"/>
+          <ellipse cx="56" cy="30" rx="13" ry="10"/>
+          <circle cx="73" cy="24" r="7"/>
+          <path d="M66 19c2-5 9-6 12-2l1 4z"/>
+          <circle cx="84" cy="25" r="2.2" fill="#E7C07A"/>
+          <path d="M40 34c8 3 16 3 24 0l2 4c-8 4-20 4-28 0z"/>
+          <path d="M28 33l-4 8M36 33l-2 9" stroke="#2C2820" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="44" y="8" width="26" height="9" rx="4" transform="rotate(-8 44 8)"/>
+          <circle cx="40" cy="22" r="6.5"/>
+        </svg>
+      </div>
+
+      <div class="ground"></div>
+
+      <!-- 圣诞树 -->
+      <div class="tree">
+        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="93" y="215" width="14" height="32" fill="#7A4A2B" rx="2"/>
+          <path d="M100 10 L150 92 L50 92 Z" fill="#2E5B44"/>
+          <path d="M100 58 L164 150 L36 150 Z" fill="#276040"/>
+          <path d="M100 108 L178 208 L22 208 Z" fill="#1F5138"/>
+          <path d="M100 10 L150 92 L50 92 Z" fill="none" stroke="#3C7457" stroke-width="1.4"/>
+          <path d="M100 58 L164 150 L36 150 Z" fill="none" stroke="#3C7457" stroke-width="1.4"/>
+          <circle class="light" cx="100" cy="16" r="3.4" fill="#FFE9B0"/>
+          <circle class="light" cx="100" cy="66" r="3.2" fill="#FFD9D0"/>
+          <circle class="light" cx="100" cy="118" r="3.4" fill="#FFE9B0"/>
+          <circle class="light" cx="70" cy="80" r="2.8" fill="#FFE9B0"/>
+          <circle class="light" cx="130" cy="80" r="2.8" fill="#D8E7FF"/>
+          <circle class="light" cx="62" cy="132" r="2.9" fill="#FFD9D0"/>
+          <circle class="light" cx="138" cy="132" r="2.9" fill="#FFE9B0"/>
+          <circle class="light" cx="46" cy="186" r="3" fill="#FFE9B0"/>
+          <circle class="light" cx="90" cy="176" r="2.8" fill="#D8E7FF"/>
+          <circle class="light" cx="132" cy="182" r="3" fill="#FFD9D0"/>
+          <circle class="light" cx="160" cy="192" r="2.6" fill="#FFE9B0"/>
+          <circle cx="100" cy="40" r="4" fill="#E7C07A"/>
+          <circle cx="76" cy="122" r="3.4" fill="#C9403A"/>
+          <circle cx="126" cy="166" r="3.4" fill="#C9403A"/>
+          <circle cx="58" cy="196" r="3" fill="#C9403A"/>
+          <ellipse cx="100" cy="216" rx="76" ry="12" fill="#E9F1F7" opacity=".9"/>
+        </svg>
+      </div>
+
+      <div class="snowfall" id="snow"></div>
+
+      <div class="win-text">
+        雪落下来的声音，很像想念
+        <small>AND A VERY MERRY CHRISTMAS TO YOU</small>
+      </div>
+    </div>
+
+    <div class="title">圣诞快乐，<em>我念着你</em></div>
+    <div class="sub">DEC. 25TH · 2026</div>
+
+    <div class="orn"><span></span><b></b><span></span></div>
+
+    <!-- ★ 文案 -->
+    <p class="body salut">Dear　小面包：</p>
+
+    <p class="body">
+      一年里总会走到这一天。街道亮起来，玻璃上结了雾，所有人都行色匆匆地赶着去某个地方——
+      只有我，在地图上把这座城走了一遍，又停下来想你。
+    </p>
+
+    <p class="body">
+      这一年我们有过很多普通的夜晚：一碗炒饭、一部电视剧、一句随便说说的晚安。
+      现在回头看，<span class="hl">都是最好的礼物</span>。
+    </p>
+
+    <p class="body">
+      新的一年，愿你和爆单永远松松软软，香香甜甜，健康快乐，少点内耗，多点笑脸，早日爆单。
+      若你偶尔觉得孤单，请记得，偌大的宇宙，有一个人时时刻刻在想着你——
+      <span class="hl">我以生命起誓</span>。圣诞快乐，新年快乐。
+    </p>
+    <!-- ★ 文案结束 -->
+
+    <!-- ★ 照片位 -->
+    <div class="photo-wrap">
+      <div class="photo">
+        <div class="tape tl"></div>
+        <div class="tape tr"></div>
+        <div class="slot">
+          <img src="./photo.jpg" alt="">
+        </div>
+        <div class="cap">那天的风，我还记得</div>
+      </div>
+    </div>
+
+    <div class="sign">
+      写给你的那个人
+      <small>配乐：《小面包》· 我自己写的</small>
+    </div>
+
+    <div class="footer">MERRY CHRISTMAS &amp; HAPPY NEW YEAR</div>
+  </div>
+</div>
+
+<!-- ================= 卡面（可翻开） ================= -->
+<div class="cardcover" id="cardcover">
+  <div class="stack"></div>
+  <div class="sheen"></div>
+  <div class="cc-frame"></div>
+  <div class="cc-in">
+    <div class="cc-top">MERRY CHRISTMAS</div>
+    <div class="cc-art">
+      <svg viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 22 L138 92 L62 92 Z"/>
+        <path d="M100 58 L152 138 L48 138 Z"/>
+        <path d="M100 96 L166 190 L34 190 Z"/>
+        <path d="M100 22 L138 92 M100 22 L62 92" stroke-opacity=".55"/>
+        <path d="M100 58 L152 138 M100 58 L48 138" stroke-opacity=".55"/>
+        <path d="M100 96 L166 190 M100 96 L34 190" stroke-opacity=".55"/>
+        <path d="M92 190 L92 206 M108 190 L108 206 M88 206 L112 206"/>
+        <circle cx="100" cy="16" r="4.5" fill="currentColor" stroke="none"/>
+        <circle cx="100" cy="52" r="3" fill="currentColor" stroke="none"/>
+        <circle cx="100" cy="90" r="3.4" fill="currentColor" stroke="none"/>
+        <circle cx="76" cy="118" r="2.6" fill="currentColor" stroke="none"/>
+        <circle cx="124" cy="132" r="2.6" fill="currentColor" stroke="none"/>
+        <circle cx="70" cy="166" r="2.8" fill="currentColor" stroke="none"/>
+        <circle cx="132" cy="178" r="2.8" fill="currentColor" stroke="none"/>
+        <path d="M28 40 l0 14 M21 47 l14 0 M24 43 l8 8 M32 43 l-8 8" stroke-opacity=".5"/>
+        <path d="M172 148 l0 14 M165 155 l14 0 M168 151 l8 8 M176 151 l-8 8" stroke-opacity=".5"/>
+      </svg>
+    </div>
+    <div class="cc-title">给　你</div>
+    <div class="cc-sub">一封信，一首歌<br>和一整个圣诞节</div>
+  </div>
+  <div class="cc-hint"><span class="pill">轻触卡片 · 翻开<b>❯</b></span></div>
+</div>
+
+<!-- ★★★ 音乐替换位：src 填你的歌 ★★★ -->
+<audio id="bgm" loop preload="auto" playsinline webkit-playsinline x5-playsinline src="./小面包_发行音源_320k.mp3"></audio>
+
+<div class="player" id="player" aria-label="播放或暂停">
+  <div class="disc"></div>
+</div>
+<div class="toast" id="toast">歌还没放进来</div>
+
+<!-- 歌词播放器 -->
+<div class="lyricDock" id="lyricDock">
+  <div class="ld-disc"></div>
+  <div class="ld-rows">
+    <div class="ld-cur" id="ldCur">　</div>
+    <div class="ld-next" id="ldNext">　</div>
+  </div>
+</div>
+
+<script>
+/* ================= 通用工具 ================= */
+const $ = id => document.getElementById(id);
+
+/* ================= 星空 / 落雪 ================= */
+(function(){
+  const stars = $('stars');
+  for(let i=0;i<52;i++){
+    const s=document.createElement('i');
+    const sz = Math.random()*1.6+.8;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*62}%;width:${sz}px;height:${sz}px;animation-delay:${(-Math.random()*4).toFixed(2)}s`;
+    stars.appendChild(s);
+  }
+  const snow = $('snow');
+  for(let i=0;i<34;i++){
+    const s=document.createElement('i');
+    const sz=Math.random()*2.6+1.2;
+    s.style.cssText = `left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${(Math.random()*.5+.45).toFixed(2)};animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:${(-Math.random()*12).toFixed(1)}s`;
+    snow.appendChild(s);
+  }
+})();
+
+/* ================= 烟花 ================= */
+(function(){
+  const cvs = $('fw');
+  const ctx = cvs.getContext('2d');
+  let W=0,H=0,dpr=1,running=false,raf=null;
+  let parts=[], timer=null;
+
+  function resize(){
+    const box = $('window').getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = box.width; H = box.height;
+    cvs.width = W*dpr; cvs.height = H*dpr;
+    cvs.style.width = W+'px'; cvs.style.height = H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  const palette = ['#FFE2A8','#F5B25E','#FF8E7A','#E9A8B4','#A8D8C8','#FFFFFF','#C9403A'];
+
+  function burst(x,y){
+    const n = 34 + Math.floor(Math.random()*18);
+    const color = palette[Math.floor(Math.random()*palette.length)];
+    const hue2 = palette[Math.floor(Math.random()*palette.length)];
+    const speed = 1.3 + Math.random()*1.0;
+    for(let i=0;i<n;i++){
+      const a = (Math.PI*2/n)*i + Math.random()*.12;
+      const v = (0.6+Math.random()*.9)*speed;
+      parts.push({
+        x, y,
+        vx: Math.cos(a)*v*1.9,
+        vy: Math.sin(a)*v*1.9,
+        life: 1,
+        decay: .008+Math.random()*.010,
+        color: Math.random()>.6?hue2:color,
+        r: .9+Math.random()*1.1
+      });
+    }
+  }
+
+  function loop(){
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='rgba(12,23,40,.20)';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    for(let i=parts.length-1;i>=0;i--){
+      const p = parts[i];
+      p.x+=p.vx; p.y+=p.vy;
+      p.vy+=.030; p.vx*=.986; p.vy*=.986;
+      p.life-=p.decay;
+      if(p.life<=0){ parts.splice(i,1); continue; }
+      ctx.globalAlpha = Math.max(p.life,0)*.95;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation='source-over';
+    raf = requestAnimationFrame(loop);
+  }
+
+  function schedule(){
+    clearTimeout(timer);
+    timer = setTimeout(()=>{
+      if(!running) return;
+      const x = W*(.18+Math.random()*.64);
+      const y = H*(.12+Math.random()*.34);
+      burst(x,y);
+      if(Math.random()>.62) setTimeout(()=>burst(W*(.2+Math.random()*.6), H*(.1+Math.random()*.3)), 260);
+      schedule();
+    }, 900 + Math.random()*1100);
+  }
+
+  function start(){
+    if(running) return;
+    resize();
+    running = true;
+    loop(); schedule();
+  }
+  function stop(){
+    running=false;
+    clearTimeout(timer);
+    if(raf) cancelAnimationFrame(raf);
+    raf=null;
+  }
+
+  window.addEventListener('resize', ()=>{ if(running){ resize(); } });
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden) stop();
+    else if($('letter').classList.contains('show')) start();
+  });
+
+  window.__fireworks = {start, stop};
+})();
+
+/* ================= 火漆 → 开信 ================= */
+const stage = $('stage');
+const letter = $('letter');
+const bgm = $('bgm');
+const player = $('player');
+const toast = $('toast');
+let opened = false;
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toast.classList.remove('show'), 2200);
+}
+function hasAudio(){
+  const s = bgm.getAttribute('src');
+  return s && s.trim() !== '';
+}
+
+/* ---------- 声音解锁 / 自动播放兼容 ---------- */
+let unlocked = false;
+
+function safePlay(){
+  if(!hasAudio()) return Promise.reject('no-audio');
+  bgm.muted = false;
+  const p = bgm.play();
+  return p || Promise.resolve();
+}
+
+/* 第一次触屏：立刻出声，从头播 */
+function unlockAudio(){
+  if(unlocked) return;
+  unlocked = true;
+  if(!hasAudio()) return;
+  try{
+    bgm.muted = false;
+    bgm.currentTime = 0;
+    const p = bgm.play();
+    if(p && p.catch) p.catch(()=>{});
+  }catch(e){}
+}
+
+/* 微信内置浏览器：部分安卓机型可免手势自动播 */
+function wechatAutoplay(){
+  if(!hasAudio()) return;
+  const go = ()=>{
+    try{
+      bgm.muted = false;
+      const p = bgm.play();
+      if(p && p.catch) p.catch(()=>{
+        // 被拦了，退回静音自动播 + 首次触屏解锁
+        silentAutoplay();
+      });
+    }catch(e){ silentAutoplay(); }
+  };
+  if(typeof window.WeixinJSBridge !== 'undefined'){
+    go();
+  }else{
+    document.addEventListener('WeixinJSBridgeReady', go, false);
+  }
+}
+
+/* 兜底：先静音自动播，让“画面已经在动”，首次触屏再放开声音 */
+function silentAutoplay(){
+  if(!hasAudio()) return;
+  try{
+    bgm.muted = true;
+    const p = bgm.play();
+    if(p && p.catch) p.catch(()=>{});
+  }catch(e){}
+}
+
+/* 页面一进来就尝试 */
+document.addEventListener('DOMContentLoaded', ()=>{
+  wechatAutoplay();
+  setTimeout(()=>{ if(bgm.paused) silentAutoplay(); }, 300);
+});
+
+/* 任意一次触屏 = 解锁声音（整页都算） */
+['touchstart','pointerdown','click'].forEach(ev=>{
+  window.addEventListener(ev, function h(){
+    unlockAudio();
+  }, {once:true, passive:true});
+});
+
+/* ---------- 开信：火漆 → 卡面 ---------- */
+const cardcover = $('cardcover');
+
+function openCard(){
+  if(opened) return;
+  opened = true;
+
+  unlockAudio();
+
+  // 1) 火漆裂开 + 信封盖掀起
+  stage.classList.add('opening');
+
+  // 2) 卡面接管屏幕
+  setTimeout(()=>{ cardcover.classList.add('on'); }, 720);
+
+  // 3) 信封退场
+  setTimeout(()=>{ stage.classList.add('gone'); }, 1650);
+}
+
+/* ---------- 翻纸：卡面掀开露出内页 ---------- */
+let flipped = false;
+function flipCard(){
+  if(flipped) return;
+  flipped = true;
+
+  letter.classList.add('show');   // 内页在卡面下面，跟着被揭开
+  cardcover.classList.add('open');
+
+  setTimeout(()=>{
+    if(window.__fireworks) window.__fireworks.start();
+    if(hasAudio()){
+      safePlay().catch(()=>{ showToast('轻点右下角唱片开始播放'); });
+    }
+  }, 1050);
+
+  setTimeout(()=>{ cardcover.style.display = 'none'; }, 2000);
+}
+
+cardcover.addEventListener('click', flipCard);
+
+/* 整页任意位置都能开启，不用非点中火漆 */
+stage.addEventListener('click', openCard);
+stage.addEventListener('touchend', openCard);
+
+player.addEventListener('click', ()=>{
+  if(!hasAudio()){ showToast('歌还没放进来'); return; }
+  if(bgm.paused){ safePlay().catch(()=>{}); } else { bgm.pause(); }
+});
+bgm.addEventListener('play', ()=>{ player.classList.add('playing'); dockOn(); });
+bgm.addEventListener('pause', ()=>{ player.classList.remove('playing'); dockPaused(); });
+bgm.addEventListener('timeupdate', syncLyric);
+bgm.addEventListener('seeked', syncLyric);
+
+/* ================= 浮动歌词 ================= */
+const LYRIC_LINES = [
+  "松松软软 甜得刚刚好",
+  "我的隐藏款 小面包",
+  "你松松软软 像盲盒隐藏款",
+  "本来只想尝一口",
+  "怎么越吃越喜欢",
+  "你是小面包 配巧克力牛奶",
+  "普通的一天因为你",
+  "突然变得不平凡",
+  "你慢慢融化 从嘴里甜到心坎",
+  "原来所谓的圆满",
+  "是有人陪我吃早餐",
+  "全脂 小面包",
+  "配我的全脂牛奶",
+  "一口一口喜欢",
+  "一天一天依赖",
+  "全脂 小面包",
+  "今晚不许你走开",
+  "从此你有巧克力味道",
+  "我的心被你填满",
+  "松松软软 永远都不分开",
+  "你是我舍不得吃完的",
+  "全脂小面包",
+  "你偶尔会发呆",
+  "也偶尔有点难猜",
+  "像刚刚出炉的时候",
+  "沉默也让人期待",
+  "我不爱吃早餐",
+  "却喜欢有你作伴",
+  "牛奶冒着热气的时候",
+  "你靠在我的左边",
+  "你慢慢融化 从清晨甜到夜晚",
+  "原来简单的幸福",
+  "是两个人分享一半",
+  "全脂 小面包",
+  "配一升的全脂牛奶",
+  "一口一口喜欢",
+  "一年一年依赖",
+  "全脂 小面包",
+  "这次不许你走开",
+  "从此我的每一个清早",
+  "都有你甜甜的味道",
+  "松松软软 永远都不分开",
+  "你是我舍不得分享的",
+  "盲盒隐藏款",
+  "全脂 小面包",
+  "配我的全脂牛奶",
+  "从第一口心动以后",
+  "我就再也戒不断",
+  "松松软软",
+  "我的小面包"
+];
+
+const lyricBox = $('lyrics');
+let lyricTimer = null, lyricIdx = 0;
+
+function spawnLyric(){
+  if(!lyricBox) return;
+  const t = document.createElement('div');
+  t.className = 'ln';
+  t.textContent = LYRIC_LINES[lyricIdx % LYRIC_LINES.length];
+  lyricIdx++;
+
+  // 轻微左右偏移，避免每行完全对齐
+  const drift = (Math.random()*10 - 5).toFixed(1);
+  t.style.marginLeft = drift + 'vw';
+  t.style.animationDuration = (8.5 + Math.random()*2.5).toFixed(1) + 's';
+  t.style.fontSize = (13 + Math.random()*3).toFixed(1) + 'px';
+
+  lyricBox.appendChild(t);
+  setTimeout(()=>{ t.remove(); }, 11500);
+}
+
+function startLyrics(){
+  if(!lyricBox || lyricTimer) return;
+  lyricBox.classList.add('on');
+  spawnLyric();
+  lyricTimer = setInterval(spawnLyric, 3900);
+}
+
+function stopLyrics(){
+  if(lyricTimer){ clearInterval(lyricTimer); lyricTimer = null; }
+  if(lyricBox) lyricBox.classList.remove('on');
+  setTimeout(()=>{ if(!lyricTimer && lyricBox) lyricBox.innerHTML=''; }, 900);
+}
+
+/* ================= 歌词播放器（带时间轴） ================= */
+const LRC = `[00:03.00]松松软软 甜得刚刚好
+[00:06.20]我的隐藏款 小面包
+[00:12.00]你松松软软 像盲盒隐藏款
+[00:15.40]本来只想尝一口
+[00:18.80]怎么越吃越喜欢
+[00:22.20]你是小面包 配巧克力牛奶
+[00:25.60]普通的一天因为你
+[00:29.00]突然变得不平凡
+[00:33.00]你慢慢融化 从嘴里甜到心坎
+[00:36.20]原来所谓的圆满
+[00:39.40]是有人陪我吃早餐
+[00:42.50]全脂 小面包
+[00:45.00]配我的全脂牛奶
+[00:47.50]一口一口喜欢
+[00:50.00]一天一天依赖
+[00:52.50]全脂 小面包
+[00:55.00]今晚不许你走开
+[00:57.50]从此你有巧克力味道
+[01:00.00]我的心被你填满
+[01:02.50]松松软软 永远都不分开
+[01:05.00]你是我舍不得吃完的
+[01:07.50]全脂小面包
+[01:08.50]你偶尔会发呆
+[01:11.00]也偶尔有点难猜
+[01:13.50]像刚刚出炉的时候
+[01:16.00]沉默也让人期待
+[01:18.50]我不爱吃早餐
+[01:21.00]却喜欢有你作伴
+[01:23.50]牛奶冒着热气的时候
+[01:26.00]你靠在我的左边
+[01:29.00]你慢慢融化 从清晨甜到夜晚
+[01:31.90]原来简单的幸福
+[01:34.80]是两个人分享一半
+[01:37.50]全脂 小面包
+[01:41.17]配一生的全脂牛奶
+[01:44.84]一口一口喜欢
+[01:48.51]一年一年依赖
+[01:52.18]全脂 小面包
+[01:55.85]这次不许你走开
+[01:59.52]从此我的每一个清早
+[02:03.19]都有你甜甜的味道
+[02:06.86]松松软软 永远都不分开
+[02:10.53]你是我舍不得分享的
+[02:14.20]盲盒隐藏款
+[02:17.87]全脂 小面包
+[02:21.54]配我的全脂牛奶
+[02:25.21]从第一口心动以后
+[02:28.88]我就再也戒不断
+[02:32.50]松松软软
+[02:34.70]我的小面包`;
+
+const LYR = LRC.split('\n').map(line=>{
+  const m = line.match(/^\[(\d{2}):(\d{2})\.(\d{2,3})\](.*)$/);
+  if(!m) return null;
+  const t = parseInt(m[1],10)*60 + parseInt(m[2],10) + parseInt(m[3].padEnd(3,'0').slice(0,3),10)/1000;
+  return { t, text: m[4].trim() };
+}).filter(Boolean);
+
+const dock   = $('lyricDock');
+const ldPrev = $('ldPrev');
+const ldCur  = $('ldCur');
+const ldNext = $('ldNext');
+const ldProg = $('ldProg');
+let curIdx = -1;
+
+function renderLine(i, animate){
+  const cur  = LYR[i] ? LYR[i].text : '';
+  const next = LYR[i+1] ? LYR[i+1].text : '';
+  if(!ldCur) return;
+
+  if(ldNext) ldNext.textContent = next || '　';
+
+  if(ldCur.textContent !== (cur || '　')){
+    ldCur.textContent = cur || '　';
+    if(animate){
+      ldCur.classList.remove('swap');
+      void ldCur.offsetWidth;
+      ldCur.classList.add('swap');
+    }
+  }
+}
+
+function syncLyric(){
+  if(!LYR.length) return;
+
+  // 进度条
+  const dur = bgm.duration || 0;
+  if(dur > 0 && ldProg){
+    ldProg.style.width = Math.min(100, (bgm.currentTime/dur)*100) + '%';
+  }
+
+  // 找当前行
+  const t = bgm.currentTime + 0.25; // 稍微提前一点，唱起来更跟手
+  let i = -1;
+  for(let k=0;k<LYR.length;k++){
+    if(LYR[k].t <= t) i = k; else break;
+  }
+  if(i !== curIdx){
+    curIdx = i;
+    renderLine(i, i >= 0);
+  }
+}
+
+function dockOn(){
+  if(!dock) return;
+  dock.classList.add('on');
+  dock.classList.remove('paused');
+  curIdx = -1;
+  syncLyric();
+}
+
+function dockPaused(){
+  if(!dock) return;
+  dock.classList.add('paused');
+}
+</script>
+</body>
+</html>
